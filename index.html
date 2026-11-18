@@ -1,93 +1,117 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>طاقچه — کتاب‌های خوب</title>
-  <meta name="description" content="طاقچه: معرفی، جست‌وجو و مطالعه‌ی نمونه‌ای کتاب‌های فارسی. یک پروژه‌ی تمرینی با HTML، CSS و JavaScript خام.">
-  <link rel="stylesheet" href="styles.css">
+  <title>قفسه | کتابخانه‌ی دیجیتال فارسی</title>
+  <meta name="description" content="قفسه: جست‌وجو، فیلتر و خواندن نمونه‌ی کتاب‌های فارسی. یک پروژه‌ی آموزشی با HTML، CSS و JavaScript خام.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#/" aria-label="طاقچه، صفحه اصلی">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
-          <rect x="4" y="6" width="32" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M20 12v16M12 16h16M12 22h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">طاقچه</span>
+      <button class="icon-btn header-menu-btn" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileDrawer"></button>
+
+      <a class="brand" href="#/" aria-label="قفسه، صفحه‌ی اصلی">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-text">قفسه</span>
       </a>
 
-      <nav class="main-nav" aria-label="مسیرهای اصلی">
-        <a href="#/" data-nav="home">خانه</a>
-        <a href="#/books" data-nav="books">کتاب‌ها</a>
-        <a href="#/library" data-nav="library">
-          کتابخانه
-          <span class="nav-badge" id="navLibraryBadge" hidden></span>
-        </a>
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <a class="nav-link" href="#/" data-nav="home">خانه</a>
+        <a class="nav-link" href="#/books" data-nav="books">کتاب‌ها</a>
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" id="categoriesToggle" type="button" aria-expanded="false" aria-controls="categoriesMenu">
+            دسته‌ها
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="nav-dropdown-menu" id="categoriesMenu" aria-labelledby="categoriesToggle" hidden></ul>
+        </div>
+        <a class="nav-link" href="#/library" data-nav="library">کتابخانه</a>
       </nav>
 
       <form class="header-search" id="headerSearchForm" role="search">
-        <label class="visually-hidden" for="headerSearch">جست‌وجو در عنوان یا نام نویسنده</label>
-        <input id="headerSearch" name="q" type="search" placeholder="جست‌وجوی عنوان یا نویسنده…" autocomplete="off">
-        <button type="submit" aria-label="جست‌وجو">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <label class="visually-hidden" for="headerSearch">جستجو در کتاب‌ها</label>
+        <input class="header-search-input" id="headerSearch" name="q" type="search" placeholder="عنوان یا نویسنده…" autocomplete="off">
+        <button class="icon-btn header-search-btn" type="submit" aria-label="جستجو"></button>
       </form>
 
-      <div class="account-area" id="accountArea"></div>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" aria-pressed="false"></button>
+        <div class="account-area" id="accountArea"></div>
+      </div>
     </div>
   </header>
 
-  <main id="mainContent" tabindex="-1"></main>
+  <div class="drawer" id="mobileDrawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">منو</h2>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="بستن منو"></button>
+      </div>
+      <nav class="drawer-nav" id="drawerNav" aria-label="ناوبری موبایل"></nav>
+      <div class="drawer-account" id="drawerAccount"></div>
+    </div>
+    <button class="drawer-backdrop" type="button" data-drawer-close aria-label="بستن منو"></button>
+  </div>
+
+  <main id="main" tabindex="-1"></main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>طاقچه &mdash; پروژه‌ی تمرینی درس برنامه‌سازی وب. ورود و خرید در این برنامه شبیه‌سازی محلی است.</p>
-      <p class="footer-meta"><span id="yearLabel"></span></p>
+      <div class="footer-brand">
+        <a class="brand" href="#/" aria-label="قفسه، صفحه‌ی اصلی">
+          <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">
+          <span class="brand-text">قفسه</span>
+        </a>
+        <p class="footer-text">قفسه یک کتابخانه‌ی نمایشی فارسی است. همه‌ی کتاب‌ها، نویسنده‌ها و جلدها ساختگی‌اند و ورود و خرید فقط شبیه‌سازی محلی است.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="دسته‌های کتاب">
+        <h2>دسته‌ها</h2>
+        <ul id="footerCategories"></ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="حساب کاربری">
+        <h2>حساب</h2>
+        <ul>
+          <li><a href="#/library">کتابخانه‌ی من</a></li>
+          <li><a href="#/login">ورود نمایشی</a></li>
+          <li><a href="#/books?free=1">کتاب‌های رایگان</a></li>
+          <li><button class="link-button" id="resetDataButton" type="button">بازنشانی داده‌ها</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>پروژه آموزشی - درس برنامه‌سازی وب</p>
+      <p>ساخته‌شده با HTML، CSS و JavaScript خام</p>
     </div>
   </footer>
-
-  <!-- نمونه‌خوان -->
-  <div class="reader-backdrop" id="readerBackdrop" hidden>
-    <section class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-describedby="readerBook">
-      <header class="reader-bar">
-        <div class="reader-heading">
-          <h2 id="readerTitle">نمونه‌ای از متن</h2>
-          <p id="readerBook"></p>
-        </div>
-        <div class="reader-tools">
-          <div class="font-sizes" role="group" aria-label="اندازه قلم">
-            <button type="button" data-reader-size="sm" aria-pressed="false">کوچک</button>
-            <button type="button" data-reader-size="md" aria-pressed="true">متوسط</button>
-            <button type="button" data-reader-size="lg" aria-pressed="false">بزرگ</button>
-          </div>
-          <button type="button" class="reader-theme" id="readerThemeToggle" aria-pressed="false">تم تیره</button>
-          <button type="button" class="reader-close" id="readerClose" aria-label="بستن نمونه‌خوان">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
-      </header>
-      <div class="reader-body" id="readerBody"></div>
-    </section>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <noscript>
-    <p class="noscript">برای استفاده از طاقچه باید JavaScript در مرورگر فعال باشد.</p>
+    <p class="noscript-note">برای استفاده از قفسه باید JavaScript در مرورگر فعال باشد.</p>
   </noscript>
 
-  <script src="books.js"></script>
-  <script src="storage.js"></script>
-  <script src="router.js"></script>
-  <script src="app.js"></script>
+  <script src="js/books.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/router.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/views/home.js" defer></script>
+  <script src="js/views/list.js" defer></script>
+  <script src="js/views/detail.js" defer></script>
+  <script src="js/views/library.js" defer></script>
+  <script src="js/views/login.js" defer></script>
+  <script src="js/views/reader.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

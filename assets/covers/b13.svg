@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" direction="rtl" aria-label="جلد کتاب تاریخ کوتاه ادویه‌ها نوشته رضا آذرنوش">
+  <defs>
+    <linearGradient id="grad-b13" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a642f"/>
+      <stop offset="1" stop-color="#3d2410"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#grad-b13)"/>
+  <g opacity="0.16" fill="none" stroke="#f4dfc2" stroke-width="2"><circle cx="60" cy="520" r="70"/><circle cx="60" cy="520" r="110"/><circle cx="60" cy="520" r="150"/></g>
+  <rect x="16" y="16" width="368" height="568" rx="10" fill="none" stroke="#f4dfc2" stroke-opacity="0.45" stroke-width="2"/>
+  <g text-anchor="middle" direction="rtl" font-family="Tahoma, 'Segoe UI', sans-serif">
+    <text x="200" y="72" font-size="17" fill="#f4dfc2" opacity="0.9">تاریخ</text>
+<text x="200" y="278" font-size="31" fill="#fff9f1" font-weight="bold">تاریخ کوتاه</text><text x="200" y="323" font-size="31" fill="#fff9f1" font-weight="bold">ادویه‌ها</text>
+    <rect x="150" y="395" width="100" height="3" rx="1.5" fill="#f4dfc2" opacity="0.6"/>
+    <text x="200" y="452" font-size="20" fill="#f4dfc2">رضا آذرنوش</text>
+  </g>
+  <text x="200" y="556" font-size="13" fill="#f4dfc2" opacity="0.65" text-anchor="middle" direction="rtl" font-family="Tahoma, sans-serif">قفسه</text>
+</svg>

@@ -1,0 +1,79 @@
+/* css/tokens.css — متغیرهای طراحی: رنگ، فاصله، شعاع، سایه و مقیاس تایپ.
+   برای تطبیق دقیق‌تر با تصاویر مرجع، فقط همین فایل را تغییر بدهید. */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", system-ui, sans-serif;
+
+  --c-bg: #f5f6f8;
+  --c-surface: #ffffff;
+  --c-surface-2: #eff1f5;
+  --c-text: #1b1c20;
+  --c-muted: #5b5e69;
+  --c-border: #e0e2e9;
+  --c-primary: #1e7a4f;
+  --c-primary-strong: #165c3b;
+  --c-primary-soft: #e6f5ee;
+  --c-primary-contrast: #ffffff;
+  --c-accent: #b57408;
+  --c-accent-soft: #fdf3e2;
+  --c-danger: #c02b2b;
+  --c-danger-soft: #fdecec;
+  --c-focus: #1a5fd0;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --shadow-1: 0 1px 3px rgba(15, 20, 30, 0.08);
+  --shadow-2: 0 6px 20px rgba(15, 20, 30, 0.12);
+  --shadow-3: 0 18px 48px rgba(15, 20, 30, 0.22);
+
+  --fs-xs: 0.78rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
+  --fs-2xl: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+
+  --container: 1200px;
+  --header-height: 66px;
+
+  --reader-s: 1rem;
+  --reader-m: 1.25rem;
+  --reader-l: 1.625rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg: #111317;
+  --c-surface: #191c22;
+  --c-surface-2: #22262f;
+  --c-text: #ececf1;
+  --c-muted: #a9adba;
+  --c-border: #2c313b;
+  --c-primary: #4cc38a;
+  --c-primary-strong: #6ad3a0;
+  --c-primary-soft: #163326;
+  --c-primary-contrast: #05230f;
+  --c-accent: #f0b452;
+  --c-accent-soft: #33280f;
+  --c-danger: #ff8a8a;
+  --c-danger-soft: #3a1c1c;
+  --c-focus: #8ab4f8;
+
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 6px 20px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
