@@ -166,14 +166,18 @@ window.App = window.App || {};
             loading: "lazy",
             decoding: "async"
           })
-        ),
-        favoriteButton(book)
+        )
       ),
       h(
         "div",
         { class: "card-body" },
         h(headingTag, { class: "card-title" }, h("a", { href: App.router.bookUrl(book.id) }, book.title)),
-        h("p", { class: "card-author" }, book.author),
+        h(
+          "div",
+          { class: "card-meta" },
+          h("p", { class: "card-author" }, book.author),
+          favoriteButton(book)
+        ),
         h("div", { class: "card-foot" }, priceTag(book), ratingBadge(book.rating)),
         typeof settings.footer === "function" ? settings.footer(book) : null
       )

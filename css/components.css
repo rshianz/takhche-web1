@@ -317,29 +317,49 @@
   color: var(--c-text);
 }
 
+/* دکمه‌ی قلب: شیشه‌ای (نیمه‌شفاف + بلور پس‌زمینه) و ۳۴px دیداری با ناحیه‌ی
+   لمسی ۴۲px. روی جلد کتاب گذاشته نمی‌شود تا نوشته‌ی خودِ جلد را نپوشاند. */
 .fav-btn {
+  position: relative;
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border: 1px solid var(--c-border);
+  border: 1px solid color-mix(in srgb, var(--c-text) 14%, transparent);
   border-radius: 50%;
   background: var(--c-surface);
-  background: color-mix(in srgb, var(--c-surface) 88%, transparent);
+  background: color-mix(in srgb, var(--c-surface) 58%, transparent);
   color: var(--c-muted);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(15, 20, 30, 0.1);
+  transition: background-color 160ms ease-in-out, border-color 160ms ease-in-out,
+    color 160ms ease-in-out;
+}
+
+/* ناحیه‌ی لمسی ۴۲px بدون بزرگ‌تر کردن دایره‌ی دیداری و بدون سرریز از لبه‌ی کارت */
+.fav-btn::after {
+  content: "";
+  position: absolute;
+  inset-block: -4px;
+  inset-inline-start: -4px;
+  inset-inline-end: 0;
+  border-radius: 50%;
 }
 
 .fav-btn:hover {
   color: var(--c-danger);
-  border-color: var(--c-danger);
+  border-color: color-mix(in srgb, var(--c-danger) 55%, transparent);
+  background: color-mix(in srgb, var(--c-danger-soft) 88%, transparent);
 }
 
 .fav-btn[aria-pressed="true"] {
-  color: var(--c-danger);
-  border-color: var(--c-danger);
-  background: var(--c-danger-soft);
+  color: #fff;
+  border-color: color-mix(in srgb, #fff 45%, transparent);
+  background: color-mix(in srgb, var(--c-danger) 92%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(192, 43, 43, 0.35);
 }
 
 .fav-btn-wide {
@@ -476,10 +496,18 @@
   object-fit: cover;
 }
 
-.card-cover .fav-btn {
-  position: absolute;
-  inset-block-start: var(--space-2);
-  inset-inline-end: var(--space-2);
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-block-start: 2px;
+}
+
+.card-meta .card-author {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .card-body {
